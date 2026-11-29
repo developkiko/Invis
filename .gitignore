@@ -1,0 +1,12 @@
+# тяжёлые артефакты — в git не попадают
+/apk/
+/apk_extracted/
+node_modules/
+release/
+/bin/
+/downloads/
+*.log
+app/tools/*.png
+.rel*.json
+*.png
+!app/assets/**

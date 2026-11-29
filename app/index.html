@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="app.css">
+    <link rel="icon" type="image/png" href="assets/img/icon.ico">
+</head>
+<body>
+    <div class="titlebar">
+        <img class="titlebar-icon" src="assets/img/logo.svg" alt="">
+        <div class="titlebar-drag">Invis</div>
+        <div class="titlebar-speed" id="tbSpeed" title="Скорость канала — лёгкий замер раз в 5 минут">↓ …</div>
+        <div class="titlebar-controls">
+            <button class="titlebar-btn speedtest" id="speedBtn" title="Тест скорости через Tor"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></button>
+            <button class="titlebar-btn minimize" title="Свернуть"><svg width="12" height="2" viewBox="0 0 12 2"><rect width="12" height="2" fill="currentColor"/></svg></button>
+            <button class="titlebar-btn close" title="Закрыть"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.5"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+        </div>
+    </div>
+
+    <div class="tabbar">
+        <button class="tab-btn active" data-tab="modules">Модули</button>
+        <button class="tab-btn" data-tab="resolvers">Резольверы</button>
+        <button class="tab-btn" data-tab="settings">Настройки</button>
+        <button class="tab-btn" data-tab="querylog">Лог DNS</button>
+        <button class="tab-btn" data-tab="about">О программе</button>
+    </div>
+
+    <!-- Контент: активная вкладка; сверху тайтлбар + таббар, снизу control-bar -->
+    <main class="content">
+        <div class="content-overlay is-hidden" id="contentOverlay">
+            <div class="ov-spinner"></div>
+            <div class="ov-text" id="overlayText">Применяю…</div>
+        </div>
+
+        <header class="brand-row">
+            <svg id="brandLogo" viewBox="0 0 512 512" aria-hidden="true">
+                <defs>
+                    <linearGradient id="blBg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#232338"/><stop offset="1" stop-color="#15151f"/>
+                    </linearGradient>
+                    <linearGradient id="blAc" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#7474ff"/><stop offset="1" stop-color="#4f4fef"/>
+                    </linearGradient>
+                </defs>
+                <rect width="512" height="512" rx="96" fill="url(#blBg)"/>
+                <g class="bl-orbit">
+                    <circle cx="256" cy="256" r="238" fill="none" stroke="url(#blAc)" stroke-width="12"
+                            stroke-linecap="round" stroke-dasharray="130 1366" opacity=".55"/>
+                </g>
+                <!-- glyph:start --><g class="bl-glyph" fill="url(#blAc)"><path d="M256.52 352.06c-11.59-5.72-23.67-11.05-36.66-12.23-41.48-4.29-83.05-7.26-124.53-11.05-.09 6.44-.13 12.82-.13 19.26 11.31 6.2 18.57 17.57 18.66 30.62 1.28 24.82 15.34 48 46.27 50.69 22.48 1.95 49.37 6.12 67.99-10.27 15.46-12.63 13.78-35.65 28.4-48.93 14.61 13.28 12.94 36.3 28.4 48.93 18.61 16.39 45.51 12.22 67.99 10.27 30.93-2.69 44.99-25.87 46.27-50.69.09-13.05 7.34-24.42 18.66-30.62 0-6.44-.05-12.82-.14-19.26-41.48 3.79-83.05 6.76-124.52 11.05-12.99 1.18-25.08 6.51-36.66 12.23m-33.69 2.05c12.82 3.6 9.67 19.21 5.43 28.38-5.71 13.6-13.6 32.21-30.99 32.35-19.89-1.09-44.44 3.93-59.32-12.87-13.32-16.33-9.49-39.24-10.13-58.77 31.67 3.61 63.52 6.21 95.01 10.91m67.38 0c-12.82 3.6-9.67 19.21-5.43 28.38 5.7 13.6 13.6 32.21 30.98 32.35 19.9-1.09 44.45 3.93 59.32-12.87 13.33-16.33 9.49-39.24 10.13-58.77-31.66 3.61-63.51 6.21-95 10.91M163.75 91.18c49.37-10.86 100.71-11.49 150.85-5.93 15.93 2.19 32.27 4.11 47.19 10.54 4.29 2.24 10.26 4.25 10.22 10.13 5.06 33.68 8.21 67.63 13.23 101.35 20.03 7.21 42.53 14.51 55.12 32.9 7.21 9.72 3.2 23-4.97 30.66-16.02 15.83-38.19 22.72-59.27 28.98-47.1 12.59-96.29 15.51-144.88 13.68-43.21-1.96-87.02-7.93-127.17-24.77-13.37-6.39-28.02-14.28-34.36-28.43-4.89-9.72.82-20.67 7.98-27.47 13.65-13 31.81-19.39 49.19-25.64 4.7-32.58 8.12-65.35 12.59-97.97 0-12.55 14.93-14.79 24.28-18.03m37.65 26.38c52.7 6.89 106.86 9.81 159.25-.73.41-2.56 1.18-7.67 1.59-10.22-52.84 12.23-107.18 9.08-160.84 10.95M121 241.08c84 40.43 183.98 33.22 269.58 1.55-2.01-10.13-3.97-20.26-5.84-30.39-81.59 31.72-175.63 33.86-257.45 1.74-2 9.08-4.15 18.07-6.29 27.1" fill-rule="evenodd"/></g><!-- glyph:end -->
+            </svg>
+            <div class="brand-text">
+                <span class="brand-name">Invis <span class="brand-version" id="brandVersion"></span></span>
+                <span class="brand-sub hint">Tor · DNSCrypt · I2P</span>
+            </div>
+            <div class="update-badge is-hidden" id="updateBadge">
+                <span class="hint" id="updateText"></span>
+                <button class="mini-btn primary" id="updateBtn">Обновить</button>
+            </div>
+            <button class="gh-btn" id="ghBtn" title="GitHub: javierpenadev/Invis">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.91-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            </button>
+        </header>
+
+        <div class="tab-page" data-page="modules">
+        <section class="fields-section">
+            <h3>Модули</h3>
+
+            <div class="quick-countries" id="quickCountries">
+                <span class="qc-label">Выход Tor:</span>
+            </div>
+            <div class="exit-info" id="exitInfo">
+                <span id="exitInfoText" class="hint">Запусти Tor — и здесь появится IP выхода</span>
+                <button class="mini-btn ghost" id="exitInfoBtn">Проверить</button>
+            </div>
+
+            <div class="btn-row" style="margin:0 0 10px">
+                <button class="mini-btn" id="diagBtn"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Проверить</button>
+            </div>
+            <div class="log-view is-hidden" id="diagBox" style="height:130px"></div>
+            <div class="hint" style="margin-top:8px">
+                «IP через Tor» видят только приложения с прокси 127.0.0.1:9050. Чтобы браузер шёл через Tor —
+                включите «Системный прокси» в Настройках или задайте прокси в браузере.
+            </div>
+
+            <div class="module-row" data-module="dnscrypt">
+                <span class="module-dot" id="dotDnscrypt"></span>
+                <div class="module-info">
+                    <span class="module-name">DNSCrypt</span>
+                    <span class="module-status hint" id="statusDnscrypt">остановлен</span>
+                </div>
+                <button class="mini-btn module-toggle" data-module="dnscrypt">Пуск</button>
+            </div>
+
+            <div class="module-row" data-module="tor">
+                <span class="module-dot" id="dotTor"></span>
+                <div class="module-info">
+                    <span class="module-name">Tor</span>
+                    <span class="module-status hint" id="statusTor">остановлен</span>
+                </div>
+                <button class="mini-btn ghost" id="torNewIpBtn" title="Получить новый выходной IP (NEWNYM)"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> IP</button>
+                <button class="mini-btn module-toggle" data-module="tor">Пуск</button>
+            </div>
+
+            <div class="module-row" data-module="i2p">
+                <span class="module-dot" id="dotI2p"></span>
+                <div class="module-info">
+                    <span class="module-name">I2P</span>
+                    <span class="module-status hint" id="statusI2p">остановлен</span>
+                </div>
+                <button class="mini-btn module-toggle" data-module="i2p">Пуск</button>
+            </div>
+        </section>
+        </div>
+
+        <div class="tab-page" data-page="resolvers">
+        <section class="fields-section">
+            <h3>DNS-резольверы</h3>
+
+            <label class="check-row">
+                <input type="checkbox" id="setDnscryptAuto"> Авто — самые быстрые
+            </label>
+
+            <div id="resolverControls" class="is-hidden">
+                <input type="text" class="text-input" id="resolverSearch" placeholder="Поиск резольвера…" spellcheck="false">
+                <div class="btn-row" style="margin-top:8px">
+                    <label class="check-row"><input type="checkbox" id="fltRequireDnssec">DNSSEC</label>
+                    <label class="check-row"><input type="checkbox" id="fltRequireNolog">Без логов</label>
+                    <label class="check-row"><input type="checkbox" id="fltRequireNofilter">Без фильтров</label>
+                    <label class="check-row"><input type="checkbox" id="fltDohProto">DoH</label>
+                    <label class="check-row"><input type="checkbox" id="fltDnscryptProto">DNSCrypt</label>
+                </div>
+                <div class="simple-list" id="resolverList"></div>
+                <div class="hint" id="resolverInfo">Загрузка списка…</div>
+            </div>
+
+            <div class="settings-subtitle">Резервные (незашифрованные) резольверы</div>
+            <input type="text" class="text-input" id="setBootstrap" placeholder="9.9.9.9:53, 8.8.8.8:53" spellcheck="false">
+
+            <div class="settings-subtitle">Блок-листы</div>
+            <div class="btn-row">
+                <label class="check-row"><input type="checkbox" id="setBlockBrowserDoh"> Блокировать браузерный DoH</label>
+            </div>
+            <div class="btn-row">
+                <label class="check-row"><input type="checkbox" id="presetAds"> Реклама и трекеры</label>
+                <label class="check-row"><input type="checkbox" id="presetMalware"> Фишинг и малварь</label>
+            </div>
+        </section>
+        </div>
+
+        <div class="tab-page" data-page="settings">
+        <section class="fields-section">
+            <h3>Настройки</h3>
+
+            <label class="check-row">
+                <input type="checkbox" id="setLaunchWithWindows"> Запускать вместе с Windows
+            </label>
+            <label class="check-row">
+                <input type="checkbox" id="setAutoUpdate"> Автоматически проверять обновления
+            </label>
+            <div class="btn-row">
+                <button class="mini-btn ghost" id="checkUpdatesBtn">Проверить обновления</button>
+            </div>
+            <label class="check-row">
+                <input type="checkbox" id="setCloseToTray"> При закрытии сворачивать в трей
+            </label>
+            <label class="check-row">
+                <input type="checkbox" id="setSystemDns"> Перехватывать системный DNS
+                <span class="hint">(порт 53, нужны права администратора)</span>
+            </label>
+
+            <div id="dnsToggles" class="btn-row" style="margin:6px 0 2px">
+                <label class="check-row"><input type="checkbox" id="setCache"> DNS-кэш</label>
+                <label class="check-row"><input type="checkbox" id="setBlockIpv6"> Блокировать IPv6</label>
+                <label class="check-row"><input type="checkbox" id="setForceTcp"> Только TCP</label>
+                <label class="check-row"><input type="checkbox" id="setLanAccess"> Доступ из LAN</label>
+            </div>
+
+            <div class="settings-subtitle">Адаптеры перехвата DNS <span class="hint">(пусто = все физические)</span></div>
+            <div class="btn-row" id="adapterList"><span class="hint">—</span></div>
+
+            <div class="settings-subtitle">Системный прокси</div>
+            <label class="check-row">
+                <input type="checkbox" id="setSystemProxy"> Направлять системный прокси на Tor
+                <span class="hint">(SOCKS5 127.0.0.1:9050; для Chrome/Edge и приложений с системным прокси)</span>
+                <button class="mini-btn ghost" id="copyProxyBtn" title="Скопировать строку прокси для отдельного приложения">копировать socks5://127.0.0.1:9050</button>
+            </label>           
+
+            <div class="settings-subtitle">Tor</div>
+            <label class="check-row">
+                <input type="checkbox" id="setUseBridges"> Использовать мосты (обход блокировок)
+            </label>
+            <div id="bridgesBlock" class="is-hidden">
+                <textarea class="text-input" id="setBridges" rows="4" spellcheck="false"
+                          placeholder="obfs4 1.2.3.4:443 cert=... iat-mode=0&#10;(по одной строке на мост, префикс Bridge не нужен)"></textarea>
+                <div class="btn-row">
+                    <button class="mini-btn" id="fetchBridgesBtn">Запросить мосты obfs4</button>
+                    <span class="hint">В комплекте: obfs4 (lyrebird), conjure. Полученные строки можно править.</span>
+                </div>
+                <div class="hint" id="bridgesHint"></div>
+            </div>
+            <div class="settings-subtitle">Страна выхода Tor <button class="mini-btn ghost" id="countriesRefreshBtn" style="margin-left:8px">Обновить данные</button></div>
+            <div id="exitCountries" class="country-list"></div>
+            <div class="hint">Пусто — любая страна. Выбранные страны жёстко ограничивают выходные узлы (StrictNodes), Tor перезапустится. По странам: число выходных узлов и их суммарная скорость (Onionoo).</div>
+            <div class="settings-subtitle">Автосмена IP Tor</div>
+            <input type="text" class="text-input" id="setNewIpMinutes" inputmode="numeric" placeholder="0" style="max-width:140px">
+            <span class="hint">интервал в минутах, 0 — выключено</span>
+
+            <div class="settings-subtitle">Автозапуск модулей при старте Invis</div>
+            <div class="btn-row">
+                <label class="check-row"><input type="checkbox" id="setAutoDnscrypt"> DNSCrypt</label>
+                <label class="check-row"><input type="checkbox" id="setAutoTor"> Tor</label>
+                <label class="check-row"><input type="checkbox" id="setAutoI2p"> I2P</label>
+            </div>
+        </section>
+        </div>
+
+        <div class="tab-page" data-page="about">
+        <section class="fields-section">
+            <h3>О программе</h3>
+            <div class="about-text" id="aboutText">Загрузка…</div>
+            <div class="btn-row" style="margin-top:12px">
+                <button class="mini-btn ghost" id="i2pConsoleBtn">Консоль I2P</button>
+                <button class="mini-btn ghost" id="logsFolderBtn">Папка логов</button>
+            </div>
+        </section>
+        </div>
+
+        <div class="tab-page" data-page="querylog">
+        <section class="fields-section">
+            <h3>Лог запросов DNS</h3>
+            <label class="check-row">
+                <input type="checkbox" id="setQueryLog"> Писать лог запросов
+            </label>
+            <div class="btn-row">
+                <button class="mini-btn" id="qlRefreshBtn">Обновить</button>
+                <button class="mini-btn ghost" id="qlClearBtn">Очистить</button>
+                <input type="text" class="text-input grow" id="qlFilter" placeholder="Фильтр…" spellcheck="false" style="flex:1">
+            </div>
+            <div class="log-view" id="qlView" style="height:180px">Лог пуст</div>
+        </section>
+        </div>
+    </main>
+
+    <div class="control-bar">
+        <div class="control-bar__slot">
+            <div class="module-chips">
+                <span class="module-chip" id="chipDnscrypt">DNS</span>
+                <span class="module-chip" id="chipTor">TOR</span>
+                <span class="module-chip" id="chipI2p">I2P</span>
+            </div>
+        </div>
+
+        <div class="control-bar__slot progress-slot">
+            <div class="progress-wrap is-hidden" id="progressWrap">
+                <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+                <div class="status-text" id="statusText">Готов к работе</div>
+            </div>
+            <div class="status-text" id="idleText">Готов к работе</div>
+        </div>
+
+        <div class="control-bar__slot control-bar__slot--actions">
+            <div class="action-switcher">
+                <button class="action-btn primary" id="startAllBtn"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg> Запустить всё</button>
+                <button class="action-btn secondary" id="stopAllBtn">Остановить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-preloader" id="appPreloader">
+        <div class="preloader-core">
+            <img src="assets/img/logo.svg" alt="Logo">
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/cursor-fx.js"></script>
+    <script src="js/electron-bridge.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

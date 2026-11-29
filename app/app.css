@@ -1,0 +1,279 @@
+/* Виджеты Invis: модули, настройки, прогресс. Базовая тема — в style.css. */
+
+/* ---------- контент ---------- */
+/* компактно: центральная колонка на широких окнах, fluid на узких (мин. 320px) */
+.content { gap: 10px; padding: 12px 14px 84px; }
+.content > .brand-row, .content > .tab-page { width: 100%; max-width: 860px; margin-left: auto; margin-right: auto; }
+.fields-section { padding: 12px 14px; flex: 1 1 auto; min-height: 0; overflow-y: auto; border-radius: 14px; }
+
+/* ---------- вкладки ---------- */
+.tab-page { display: none; flex-direction: column; gap: 10px; min-height: 0; }
+.tab-page.active { display: flex; flex: 1; min-height: 0; }
+
+/* утилиты */
+.is-hidden { display: none !important; }
+.grow { flex: 1 1 auto; min-width: 0; }
+
+/* ---------- кастомные чекбоксы в стиле проекта ---------- */
+input[type="checkbox"] {
+    appearance: none; -webkit-appearance: none;
+    width: 19px; height: 19px; border-radius: 6px;
+    border: 1px solid #3f3f5a; background: #1e1e2f;
+    cursor: pointer; position: relative; flex: 0 0 auto; margin: 0;
+    transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+input[type="checkbox"]:hover { border-color: #58587b; }
+input[type="checkbox"]:focus-visible { outline: none; border-color: #4f4fef; box-shadow: 0 0 0 3px rgba(79,79,239,.16); }
+input[type="checkbox"]:checked { background: linear-gradient(135deg, #4f4fef, #6666ff); border-color: #4f4fef; }
+input[type="checkbox"]:checked::after {
+    content: ''; position: absolute; left: 27%; top: 10%;
+    width: 25%; height: 55%; border: solid #fff; border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.fields-section h3 { margin: 0 0 10px 0; font-size: 14px; }
+
+/* ---------- бренд-строка с анимированным логотипом ---------- */
+.brand-row { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; padding: 0 4px; flex-wrap: wrap; }
+#brandLogo {
+    width: 46px; height: 46px; flex: 0 0 auto; display: block;
+    transition: transform .3s cubic-bezier(.2,.8,.3,1.2), filter .3s ease;
+    transform-box: view-box;
+}
+.brand-text { display: flex; flex-direction: column; gap: 1px; }
+.brand-name { font-size: 17px; font-weight: 700; color: #fff; letter-spacing: .4px; }
+.brand-sub { font-size: 11.5px; }
+
+/* периодическая анимация: орбита медленно крутится, глиф «дышит» свечением */
+.bl-orbit { transform-box: view-box; transform-origin: 256px 256px; animation: blOrbit 16s linear infinite; }
+@keyframes blOrbit { to { transform: rotate(360deg); } }
+
+.bl-glyph {
+    transform-box: view-box; transform-origin: 256px 256px;
+    animation: blBreath 5s ease-in-out infinite;
+}
+@keyframes blBreath {
+    0%, 100% { opacity: .9; filter: drop-shadow(0 0 8px rgba(116,116,255,.15)); }
+    50%      { opacity: 1;  filter: drop-shadow(0 0 22px rgba(116,116,255,.5)); }
+}
+
+/* по наведению: логотип приподнимается, орбита ускоряется, глиф дышит чаще */
+#brandLogo:hover { transform: scale(1.08); filter: drop-shadow(0 6px 18px rgba(79,79,239,.35)); }
+#brandLogo:hover .bl-orbit { animation-duration: 1.6s; }
+#brandLogo:hover .bl-glyph { animation-duration: 1.8s; }
+#brandLogo:active { transform: scale(1.0); }
+
+/* ---------- строки модулей ---------- */
+.module-row {
+    display: flex; align-items: center; gap: 10px;
+    background: #1e1e2f; border: 1px solid #3f3f5a; border-radius: 14px;
+    padding: 9px 12px; margin-bottom: 6px; color: #fff;
+    transition: border-color .18s ease;
+}
+.module-row:last-child { margin-bottom: 0; }
+.module-row:hover { border-color: #58587b; }
+.module-row.is-on { border-color: #3fe08a66; }
+
+.module-dot {
+    width: 10px; height: 10px; border-radius: 999px; flex: 0 0 auto;
+    background: #6b6b85; box-shadow: 0 0 0 3px rgba(107,107,133,.18);
+    transition: background-color .2s ease, box-shadow .2s ease;
+}
+.module-dot.is-on { background: #3fe08a; box-shadow: 0 0 0 3px rgba(63,224,138,.18); }
+.module-dot.is-busy { background: #ffd479; box-shadow: 0 0 0 3px rgba(255,212,121,.18); animation: waitingPulse 1.15s ease-in-out infinite; }
+.module-dot.is-error { background: #ff8a8a; box-shadow: 0 0 0 3px rgba(255,138,138,.18); }
+
+.module-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.module-name { font-size: 15px; font-weight: 600; }
+.module-status { font-size: 12px; }
+.module-toggle { flex: 0 0 auto; }
+
+/* ---------- настройки ---------- */
+.settings-subtitle { font-size: 12px; color: #9a9ab0; text-transform: uppercase; letter-spacing: .4px; margin: 12px 0 2px; }
+.check-row { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #d7d7ea; margin: 6px 0; cursor: pointer; flex-wrap: wrap; }
+.check-row input { width: 18px; height: 18px; accent-color: #4f4fef; flex: 0 0 auto; }
+.btn-row .check-row { margin: 0; }
+
+/* ---------- кнопки ---------- */
+.btn-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+.btn-row:last-child { margin-bottom: 0; }
+
+.mini-btn {
+    background: #3f3f5a; color: #fff; border: none; border-radius: 20px;
+    padding: 7px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.mini-btn:hover { background: #4b4b6d; transform: translateY(-1px); box-shadow: 0 8px 16px -12px rgba(79,79,239,.9); }
+.mini-btn:disabled { opacity: .5; cursor: progress; transform: none; box-shadow: none; }
+.mini-btn.primary { background: #4f4fef; }
+.mini-btn.primary:hover { background: #6666ff; }
+
+.hint { font-size: 12px; color: #9a9ab0; }
+
+/* ---------- лог-консоль (на будущее) ---------- */
+.log-view {
+    flex: 1; min-height: 0; overflow-y: auto; background: #171724; border-radius: 14px;
+    border: 1px solid #313147; padding: 12px; font-family: Consolas, 'Courier New', monospace;
+    font-size: 12.5px; line-height: 1.55; color: #c9c9e8; white-space: pre-wrap; word-break: break-word;
+}
+.log-view .log-info { color: #a5b4ff; }
+.log-view .log-warn { color: #ffd479; }
+.log-view .log-error { color: #ff8a8a; }
+
+/* ---------- чипы модулей в контрол-баре ---------- */
+.module-chips { display: flex; gap: 6px; overflow: hidden; }
+.module-chip {
+    font-size: 11.5px; font-weight: 600; color: #9a9ab0; letter-spacing: .3px;
+    background: #1e1e2f; border: 1px solid #3f3f5a; border-radius: 999px;
+    padding: 4px 10px; white-space: nowrap;
+}
+.module-chip.is-on { color: #3fe08a; border-color: #3fe08a66; }
+.module-chip.is-busy { color: #ffd479; border-color: #ffd47966; }
+.module-chip.is-error { color: #ff8a8a; border-color: #ff8a8a66; }
+
+/* ---------- прогресс в контрол-баре ---------- */
+.progress-slot { justify-content: center; }
+.progress-wrap { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.progress-wrap.is-hidden { display: none; }
+.progress-track { height: 8px; border-radius: 999px; background: #2a2a3c; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.04); }
+.progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg,#4f4fef,#7474ff); transition: width .2s ease; }
+.status-text { font-size: 13px; color: #bdbddb; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status-text.error { color: #ff8a8a; }
+#idleText.is-hidden { display: none; }
+
+/* ---------- о программе ---------- */
+.about-text { font-size: 13px; line-height: 1.7; color: #bdbddb; }
+.about-text b { color: #fff; }
+.about-text code { font-size: 11.5px; }
+
+/* ---------- список резольверов ---------- */
+.simple-list {
+    max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px;
+    background: #1e1e2f; border-radius: 12px; padding: 8px; border: 1px solid #3f3f5a; margin-top: 8px;
+}
+.resolver-row {
+    display: flex; align-items: center; gap: 10px; font-size: 14px; color: #d7d7ea;
+    padding: 7px 8px; border-radius: 8px; cursor: pointer; min-width: 0;
+}
+.resolver-row:hover { background: #2a2a3c; }
+.resolver-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.resolver-props { flex: 0 0 auto; font-size: 11px; letter-spacing: .2px; }
+
+/* ---------- все текстовые инпуты и textarea — в стиле проекта ---------- */
+input[type="text"], input[type="number"], textarea {
+    background: #1e1e2f; border: 1px solid #3f3f5a; border-radius: 12px;
+    padding: 10px 12px; color: #fff; font-size: 14px; outline: none; font-family: inherit;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+input[type="text"]:hover, input[type="number"]:hover, textarea:hover { border-color: #58587b; }
+input[type="text"]:focus, input[type="number"]:focus, textarea:focus {
+    border-color: #4f4fef; box-shadow: 0 0 0 3px rgba(79,79,239,.16);
+}
+input[type="text"]::placeholder, input[type="number"]::placeholder, textarea::placeholder { color: #7c7c99; }
+textarea.text-input { resize: vertical; min-height: 84px; font-family: Consolas, 'Courier New', monospace; font-size: 13px; line-height: 1.5; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* ---------- обновление в шапке ---------- */
+.brand-version {
+    font-size: 11.5px; font-weight: 600; color: #a5b4ff;
+    background: #1e1e2f; border: 1px solid #3f3f5a; border-radius: 8px;
+    padding: 1px 8px; margin-left: 8px; vertical-align: middle; white-space: nowrap;
+}
+.update-badge {
+    display: flex; align-items: center; gap: 10px; margin-left: 16px;
+    background: #252537; border: 1px solid rgba(79,79,239,.45); border-radius: 14px;
+    padding: 6px 12px; box-shadow: 0 0 0 3px rgba(79,79,239,.10);
+}
+.update-badge .mini-btn { padding: 5px 12px; font-size: 12px; border-radius: 12px; }
+
+/* ---------- иконка в тайтлбаре и кнопка GitHub ---------- */
+.titlebar-icon { width: 18px; height: 18px; margin-right: 10px; border-radius: 5px; pointer-events: none; }
+.gh-btn {
+    margin-left: auto; width: 34px; height: 34px; padding: 0; flex: 0 0 auto;
+    background: #1e1e2f; border: 1px solid #3f3f5a; border-radius: 12px;
+    color: #bdbddb; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.gh-btn:hover { color: #fff; border-color: #4f4fef; transform: translateY(-1px); }
+
+/* ---------- оверлей контента (долгие операции) ---------- */
+.content-overlay {
+    position: absolute; inset: 0; z-index: 1100;
+    display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center;
+    background: rgba(23, 23, 36, .84); backdrop-filter: blur(3px); border-radius: 14px;
+}
+.content-overlay.is-hidden { display: none; }
+.ov-spinner {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 3px solid rgba(79, 79, 239, .22); border-top-color: #7474ff;
+    animation: ovSpin .85s linear infinite;
+}
+@keyframes ovSpin { to { transform: rotate(360deg); } }
+.ov-text { color: #d7d7ea; font-size: 14px; text-align: center; max-width: 80%; }
+
+/* Inline-иконки (Lucide): выравнивание по базовой линии текста */
+.ico { vertical-align: -2px; }
+
+/* Список стран выхода Tor */
+.country-list {
+    max-height: 190px; overflow-y: auto; border: 1px solid #313147;
+    border-radius: 8px; padding: 8px 10px; margin: 6px 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 2px 14px;
+}
+.country-list .check-row { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.country-code {
+    display: inline-block; min-width: 22px; padding: 0 4px; border-radius: 4px;
+    background: #2a2a44; color: #a5b4ff; font-size: 11px; text-align: center;
+}
+
+
+/* ---------- Быстрый выбор страны выхода Tor (главная) ---------- */
+.quick-countries { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 10px; }
+.qc-label { font-size: 12px; color: #9aa0c3; margin-right: 2px; }
+.qc-pill {
+    padding: 4px 12px; border-radius: 999px; border: 1px solid #35355a;
+    background: #23233a; color: #9aa0c3; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all .15s ease;
+}
+.qc-pill:hover { color: #dfe3ff; border-color: #4a4a7a; }
+.qc-pill.active {
+    background: linear-gradient(135deg, #6d5dfc, #8a6bff); border-color: transparent;
+    color: #fff; box-shadow: 0 2px 10px rgba(122, 96, 255, .4);
+}
+
+/* ---------- Скорость в шапке ---------- */
+.titlebar-speed {
+    display: flex; align-items: center; height: 100%; margin-right: 12px;
+    font-size: 11px; color: #9aa0c3; -webkit-app-region: no-drag;
+    white-space: nowrap;
+}
+
+/* IP выхода Tor на главной */
+.exit-info { display: flex; align-items: center; gap: 10px; margin: -4px 0 10px; flex-wrap: wrap; }
+
+/* ---------- адаптив: узкие окна (минимум 320px — экран iPhone SE) ---------- */
+@media (max-width: 620px) {
+    .content { padding: 10px 10px 84px; }
+    .content > .brand-row, .content > .tab-page { max-width: none; }
+    .fields-section { padding: 10px 12px; border-radius: 12px; }
+    #brandLogo { width: 38px; height: 38px; }
+    .brand-name { font-size: 15px; }
+    .check-row { font-size: 14px; }
+    .btn-row { gap: 8px; }
+    .country-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+    .tabbar { padding: 6px 8px; gap: 4px; }
+    .tab-btn { padding: 6px 10px; font-size: 12px; }
+    .control-bar { padding: 10px 12px; gap: 10px; }
+    /* чипы прячем: статус дублируется точками модулей и треем */
+    .control-bar__slot:first-of-type { display: none; }
+    .action-btn { padding: 8px 12px; font-size: 12.5px; }
+    .update-badge { margin-left: 8px; }
+}
+@media (max-width: 400px) {
+    .titlebar { padding: 0 10px; }  /* без кнопки DevTools скорость видна даже на 320px */
+    .action-btn { padding: 7px 10px; font-size: 12px; }
+    .mini-btn { padding: 6px 12px; font-size: 12px; }
+}
